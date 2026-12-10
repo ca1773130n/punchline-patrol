@@ -25,6 +25,8 @@ Docker Spaces now require a paid plan, so `deploy/huggingface/docker/` (llama.cp
 server + `web.py` on port 7860) is the same demo for a paid CPU Space, and the
 Flask page below still runs locally.
 
+![One real grade in the hosted demo: 7/10 for the two-antenna joke, with the step table showing a validation error, a blocked duplicate call and one forced final](docs/images/space-demo.png)
+
 ## What it does
 
 1. `get_rubric` — loads the scoring weights for a comedy style.
