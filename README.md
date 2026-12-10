@@ -10,6 +10,21 @@ a laptop, because the point is the instrumentation: every model call, tool call
 and token is a span, and two versions of the same agent (a buggy `v1` and a fixed
 `v2`) are kept side by side so the difference is measurable.
 
+## Demo
+
+**Live: https://huggingface.co/spaces/JokerKR/punchline-patrol** — type a joke,
+press *Grade it*.
+
+The Space runs this repo's `agent/` code on Qwen2.5-0.5B-Instruct through
+`transformers` on a free ZeroGPU slice, with a Gradio front-end (`app.py` in
+`deploy/huggingface/`) instead of the Flask page. It is a real agent run per
+joke; a 0.5B model is allowed to be wrong and the step table shows why. The free
+Space sleeps when idle, so the first grade after it wakes can take 30-60 s.
+
+Docker Spaces now require a paid plan, so `deploy/huggingface/docker/` (llama.cpp
+server + `web.py` on port 7860) is the same demo for a paid CPU Space, and the
+Flask page below still runs locally.
+
 ## What it does
 
 1. `get_rubric` — loads the scoring weights for a comedy style.

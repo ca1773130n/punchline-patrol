@@ -1,6 +1,7 @@
 """A one-page demo judges can click.
 
-    python web.py         # http://127.0.0.1:5000
+    python web.py         # http://127.0.0.1:5000  (PORT overrides; host 0.0.0.0
+                          #                                   so a container can reach it)
 
 Each request is one agent run; the page shows the score, the steps the agent
 took, and the trace id so the same run can be found in Sentry. With
@@ -64,6 +65,8 @@ PAGE = """<!doctype html>
   <h1>Punchline Patrol</h1>
   <p class="sub">An agent that grades your joke out of 10. Every model call, tool call and token is traced
   with Sentry Agent Tracing.</p>
+  <p class="sub">Running a 0.5B model on a free CPU Space: the first grade after the Space wakes up can take
+  30-90 seconds. Later ones are quicker (about 10-20 s).</p>
   <form method="post">
     <textarea name="joke" placeholder="Type a joke...">{{ joke }}</textarea>
     <button type="submit">Grade it</button>
@@ -143,4 +146,4 @@ def _sentry_url(trace_id: str) -> str | None:
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=False)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)

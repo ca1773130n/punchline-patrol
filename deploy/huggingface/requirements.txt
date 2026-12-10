@@ -1,0 +1,2 @@
+transformers>=4.44
+sentry-sdk>=3.0

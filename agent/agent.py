@@ -87,7 +87,10 @@ PROFILES: dict[str, dict[str, Any]] = {
 
 STAGE_ORDER = ["get_rubric", "find_similar_jokes", "compute_score"]
 
-TEMPLATE_RE = re.compile(r"\b(one|two|three)\s+(sentence|sentences|concrete|fix|fixes|word|words)\b", re.I)
+TEMPLATE_RE = re.compile(
+    r"\b(one|two|three)\s+(sentence|sentences|concrete|fix|fixes|word|words)\b|what works or fails",
+    re.I,
+)
 
 
 def _looks_like_template(text: str) -> bool:
@@ -394,9 +397,20 @@ class PunchlinePatrol:
                 result.fix = str(final.get("fix") or "").strip()
                 if _looks_like_template(result.verdict) or _looks_like_template(result.fix):
                     composed = self._compose_from_facts(facts, result.score)
-                    result.verdict = composed["verdict"]
-                    result.fix = composed["fix"]
-                    result.steps.append({"step": "compose", "action": "composed_from_tools", "reason": "model echoed the template"})
+                    replaced = []
+                    if _looks_like_template(result.verdict):
+                        result.verdict = composed["verdict"]
+                        replaced.append("verdict")
+                    if _looks_like_template(result.fix):
+                        result.fix = composed["fix"]
+                        replaced.append("fix")
+                    result.steps.append(
+                        {
+                            "step": "compose",
+                            "action": "composed_from_tools",
+                            "reason": f"model echoed the template ({', '.join(replaced)})",
+                        }
+                    )
                 agent_root.set_attribute(
                     "gen_ai.output.messages",
                     json.dumps(

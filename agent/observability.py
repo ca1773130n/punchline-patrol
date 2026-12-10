@@ -29,11 +29,14 @@ def init_sentry(transport=None, traces_sample_rate: float = 1.0):
       process memory (agent.capture.MemoryTransport) so they can be inspected
       and asserted in tests. Nothing is sent anywhere.
     """
-    from .capture import MemoryTransport
+    from .capture import DiscardTransport, MemoryTransport
 
     dsn = os.environ.get("SENTRY_DSN") or FAKE_DSN
     if transport is None and dsn == FAKE_DSN:
-        transport = MemoryTransport()
+        if os.environ.get("SENTRY_KEEP_SPANS", "1") == "0":
+            transport = DiscardTransport()
+        else:
+            transport = MemoryTransport()
 
     sentry_sdk.init(
         dsn=dsn,

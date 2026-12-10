@@ -74,6 +74,14 @@ class MemoryTransport(Transport):
         return list(self.spans) + _transaction_spans(self.transactions)
 
 
+class DiscardTransport(Transport):
+    """Drops every envelope. A public demo keeps spans only for the run ids on
+    the page, so nothing piles up in memory over a day of visitors."""
+
+    def capture_envelope(self, envelope) -> None:
+        return None
+
+
 def _flatten(payload: Any) -> list[dict]:
     """Span envelope items are versioned documents that carry a list of spans."""
     if isinstance(payload, dict):
