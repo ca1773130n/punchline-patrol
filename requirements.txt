@@ -1,0 +1,6 @@
+sentry-sdk>=3.0
+openai>=1.50
+flask>=3.0
+pytest>=8.0
+# optional: local open-weight model server
+# llama-cpp-python[server]  (install with: pip install "llama-cpp-python[server]")

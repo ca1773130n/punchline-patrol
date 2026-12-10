@@ -1,0 +1,22 @@
+{
+  "one-liner": {
+    "description": "A single turn, ideally under 20 words, that lands on the last word.",
+    "weights": {"surprise": 0.5, "wordplay": 0.3, "brevity": 0.2},
+    "notes": "Setup may not telegraph the turn. Extra clauses cost points."
+  },
+  "pun": {
+    "description": "Wordplay built on sound or double meaning.",
+    "weights": {"surprise": 0.3, "wordplay": 0.5, "brevity": 0.2},
+    "notes": "The pun must be load-bearing, not decoration."
+  },
+  "observational": {
+    "description": "Noticing something true about ordinary life and pushing it one step further.",
+    "weights": {"surprise": 0.4, "wordplay": 0.2, "brevity": 0.4},
+    "notes": "Recognition first, then a small twist."
+  },
+  "roast": {
+    "description": "A joke aimed at a person or thing, with the target's own logic turned against it.",
+    "weights": {"surprise": 0.5, "wordplay": 0.3, "brevity": 0.2},
+    "notes": "Punch at something that can take it. No easy targets."
+  }
+}

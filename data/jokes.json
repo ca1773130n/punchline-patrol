@@ -1,0 +1,16 @@
+{
+  "jokes": [
+    {"id": "j01", "text": "I told my printer we should see other people. Now it only speaks to the paper tray.", "tags": ["one-liner", "tech"]},
+    {"id": "j02", "text": "My gym has a sign that says no excuses. I brought one anyway. They framed it.", "tags": ["observational"]},
+    {"id": "j03", "text": "I asked the escalator how it was doing. It said it has a lot of ups and downs.", "tags": ["pun"]},
+    {"id": "j04", "text": "My houseplant and I follow the same growth plan: stand still and hope someone brings water.", "tags": ["observational"]},
+    {"id": "j05", "text": "I bought a thesaurus. Best day of my life. Also the finest, greatest and most excellent.", "tags": ["one-liner", "wordplay"]},
+    {"id": "j06", "text": "My phone battery and my patience die at about the same time every day.", "tags": ["observational"]},
+    {"id": "j07", "text": "I tried to become a morning person. The morning declined.", "tags": ["one-liner"]},
+    {"id": "j08", "text": "Coffee never asks follow-up questions. That is why it is my closest friend.", "tags": ["observational"]},
+    {"id": "j09", "text": "I put my key in the door and the door asked if I had an appointment.", "tags": ["absurd"]},
+    {"id": "j10", "text": "My bank called to say my account was empty. I said I know, I ate it all.", "tags": ["one-liner"]},
+    {"id": "j11", "text": "I am not lazy, I am on energy saving mode. The manual says it saves the planet.", "tags": ["observational"]},
+    {"id": "j12", "text": "My idea of a balanced diet is a cookie in each hand.", "tags": ["one-liner"]}
+  ]
+}
